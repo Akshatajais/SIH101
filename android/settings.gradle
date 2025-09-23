@@ -22,4 +22,15 @@ plugins {
     id "org.jetbrains.kotlin.android" version "1.8.22" apply false
 }
 
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.PREFER_PROJECT)
+    repositories {
+        google()
+        mavenCentral()
+        flatDir {
+            dirs file("app/libs")   // 👈 tell Gradle where your AAR lives
+        }
+    }
+}
+
 include ":app"
